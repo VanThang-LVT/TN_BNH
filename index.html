@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư Mời Tốt Nghiệp — Bùi Ngọc Hoàng | Tân Kỹ Sư Công Nghệ Ô Tô</title>
+  <meta
+    name="description"
+    content="Trân trọng kính mời đến tham dự Lễ Tốt Nghiệp của Bùi Ngọc Hoàng — Tân Kỹ Sư Công Nghệ Ô Tô, Trường Đại học Nguyễn Tất Thành. Lúc 09:00 sáng, Chủ Nhật ngày 27/12/2026."
+  />
+
+  <!-- Open Graph / Zalo / Messenger / Facebook Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Thư Mời Tốt Nghiệp — Bùi Ngọc Hoàng (NTTU 2026)" />
+  <meta
+    property="og:description"
+    content="Tân Kỹ Sư Công Nghệ Ô Tô • 09:00 sáng • Chủ Nhật, 27/12/2026 • Trường Đại học Nguyễn Tất Thành."
+  />
+  <meta property="og:image" content="anh.jpg" />
+  <meta name="theme-color" content="#0B224B" />
+
+  <!-- Fonts with full Vietnamese support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet interactive map (avoids cross-origin iframe scaling bug in DevTools/mobile) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="envelope-locked">
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Ambient Particles (hero) -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Envelope Opening Cover -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Mở thiệp mời tốt nghiệp">
+    <div class="envelope-card">
+      <div class="envelope-frame">
+        <div class="seal-emblem" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="seal-svg">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity="0.7" />
+            <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1.25" />
+            <!-- Minimal graduation cap icon -->
+            <path d="M60 30 L88 43 L60 56 L32 43 Z" fill="currentColor" opacity="0.92" />
+            <path d="M44 49 V60 C44 65 51 69 60 69 C69 69 76 65 76 60 V49 L60 56.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <line x1="88" y1="43" x2="88" y2="62" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="88" cy="64" r="2.6" fill="currentColor" />
+            <text x="60" y="88" text-anchor="middle" font-size="13" font-family="Playfair Display, serif" font-weight="600" letter-spacing="2.4" fill="currentColor">BNH • 26</text>
+          </svg>
+        </div>
+
+        <p class="envelope-school">TRƯỜNG ĐẠI HỌC NGUYỄN TẤT THÀNH</p>
+        <p class="envelope-kicker">Trân trọng kính mời</p>
+        <h2 class="envelope-guest" id="envelopeGuestName">Quý Gia Đình, Thầy Cô &amp; Bạn Bè</h2>
+
+        <div class="gold-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg>
+          <span></span>
+        </div>
+
+        <p class="envelope-event">Lễ Tốt Nghiệp &amp; Trao Bằng Kỹ Sư</p>
+        <p class="envelope-name">Bùi Ngọc Hoàng</p>
+        <p class="envelope-date">09:00 • Chủ Nhật, 27 / 12 / 2026</p>
+
+        <button type="button" id="openEnvelopeBtn" class="btn btn-gold envelope-btn">
+          <span>Mở Thiệp Mời</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Về đầu trang">
+        
+        <span class="brand-meta">
+          <strong>Lễ Tốt Nghiệp 2026</strong>
+          <small>NTTU • Công Nghệ Ô Tô</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#loi-moi">Lời mời</a>
+        <a href="#chi-tiet">Thông tin</a>
+        <a href="#ban-do">Bản đồ</a>
+        <a href="#luu-but">Gửi lời chúc</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions" id="hostHeaderActions" hidden>
+        <button type="button" class="btn-icon-text" id="openShareModalBtn" title="Tạo thiệp mời có tên riêng (chỉ chủ thiệp)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>Mời riêng</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <!-- Subtle blueprint / tachometer radial accent -->
+      <svg class="hero-tach-bg" viewBox="0 0 500 500" aria-hidden="true">
+        <circle cx="250" cy="250" r="230" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 11" />
+        <circle cx="250" cy="250" r="196" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.55" />
+        <circle cx="250" cy="250" r="160" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1 18" opacity="0.5" />
+      </svg>
+
+      <div class="container hero-grid">
+        <!-- Text Column -->
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>TRƯỜNG ĐẠI HỌC NGUYỄN TẤT THÀNH • NTTU</span>
+          </div>
+
+          <p class="hero-invite-to">
+            Trân trọng kính mời:
+            <strong id="heroGuestName">Quý Gia Đình, Thầy Cô &amp; Bạn Bè</strong>
+          </p>
+
+          <p class="hero-subtitle-script">Thư mời tham dự Lễ Tốt Nghiệp</p>
+
+          <h1 class="hero-name">Bùi Ngọc Hoàng</h1>
+
+          <div class="hero-title-pill">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+            <span>Tân Kỹ Sư Công Nghệ Ô Tô</span>
+          </div>
+
+          <div class="hero-quick-meta">
+            <div class="meta-item">
+              <span class="meta-label">THỜI GIAN</span>
+              <strong class="meta-value">09:00 Sáng • Chủ Nhật</strong>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label">NGÀY TỐT NGHIỆP</span>
+              <strong class="meta-value">27 / 12 / 2026</strong>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#ban-do" class="btn btn-gold">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Xem Bản Đồ Chỉ Đường</span>
+            </a>
+            <a href="#luu-but" class="btn btn-outline-light">
+              <span>Xác Nhận &amp; Gửi Lời Chúc</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait Column -->
+        <div class="hero-portrait-wrap reveal">
+          <div class="portrait-ring-outer" aria-hidden="true"></div>
+          <div class="portrait-ring-dashed" aria-hidden="true"></div>
+          <div class="portrait-frame portrait-circle">
+            <img
+              src="anh.jpg"
+              alt="Chân dung tốt nghiệp của Bùi Ngọc Hoàng trong lễ phục Trường Đại học Nguyễn Tất Thành"
+              class="portrait-img"
+              width="1141"
+              height="1756"
+              fetchpriority="high"
+            />
+          </div>
+
+          <!-- Floating corner crest -->
+          <div class="portrait-crest" aria-hidden="true">
+            <svg viewBox="0 0 90 90" width="68" height="68">
+              <circle cx="45" cy="45" r="41" fill="#0B224B" stroke="#E5B526" stroke-width="1.8" />
+              <circle cx="45" cy="45" r="35" fill="none" stroke="#E5B526" stroke-width="0.9" stroke-dasharray="2 3" />
+              <path d="M45 23 L66 32.5 L45 42 L24 32.5 Z" fill="#E5B526" />
+              <path d="M33 37 V45.5 C33 49.5 38.4 52.5 45 52.5 C51.6 52.5 57 49.5 57 45.5 V37" fill="none" stroke="#E5B526" stroke-width="1.6" />
+              <line x1="66" y1="32.5" x2="66" y2="46" stroke="#E5B526" stroke-width="1.8" stroke-linecap="round" />
+              <text x="45" y="67" text-anchor="middle" fill="#F7DC88" font-size="9" font-family="Be Vietnam Pro, sans-serif" font-weight="600" letter-spacing="1.2">27.12</text>
+            </svg>
+          </div>
+
+          <div class="portrait-caption-pill">
+            <span class="caption-year">CLASS OF 2026</span>
+            <span class="caption-sep" aria-hidden="true">•</span>
+            <span class="caption-role">NTTU Automotive</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,40 C360,84 1080,-8 1440,36 L1440,72 L0,72 Z" fill="var(--bg-page)" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Countdown & Save the Date -->
+    <section class="section countdown-section" aria-label="Đếm ngược đến ngày lễ tốt nghiệp">
+      <div class="container">
+        <div class="countdown-card reveal">
+          <div class="countdown-header">
+            <span class="section-eyebrow">SAVE THE DATE</span>
+            <h2 class="countdown-title" id="countdownHeading">Cùng đếm ngược đến ngày trọng đại</h2>
+          </div>
+
+          <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="polite">
+            <div class="time-box">
+              <span class="time-value" id="cdDays">00</span>
+              <span class="time-label">Ngày</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-box">
+              <span class="time-value" id="cdHours">00</span>
+              <span class="time-label">Giờ</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-box">
+              <span class="time-value" id="cdMinutes">00</span>
+              <span class="time-label">Phút</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-box">
+              <span class="time-value" id="cdSeconds">00</span>
+              <span class="time-label">Giây</span>
+            </div>
+          </div>
+
+          <p class="countdown-done-msg" id="countdownDoneMsg" hidden>
+            🎉 Hôm nay là ngày Lễ Tốt Nghiệp của Bùi Ngọc Hoàng! Rất hân hạnh được đón tiếp bạn!
+          </p>
+
+          <div class="calendar-actions">
+            <a
+              id="googleCalendarLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-navy"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Thêm vào Google Calendar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Letter / Invitation Message -->
+    <section class="section letter-section" id="loi-moi">
+      <div class="container">
+        <div class="letter-paper reveal">
+          <span class="corner-ornament tl" aria-hidden="true"></span>
+          <span class="corner-ornament tr" aria-hidden="true"></span>
+          <span class="corner-ornament bl" aria-hidden="true"></span>
+          <span class="corner-ornament br" aria-hidden="true"></span>
+
+          <div class="letter-top">
+            <span class="section-eyebrow">LỜI MỜI TRÂN TRỌNG</span>
+            <h2 class="section-title">Một cột mốc mới bắt đầu</h2>
+            <div class="gold-divider dark" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="letter-body">
+            <p class="letter-salutation">
+              Kính gửi <span id="letterGuestName">Quý Gia Đình, Thầy Cô &amp; Bạn Bè thân mến</span>,
+            </p>
+            <p>
+              Sau quãng thời gian học tập, thực hành bên những bản vẽ kỹ thuật, động cơ và bao kỷ niệm
+              không thể nào quên tại <strong>Trường Đại học Nguyễn Tất Thành</strong>, hành trình đại học
+              của Hoàng đã đi đến khoảnh khắc ý nghĩa nhất — chính thức khoác lên mình chiếc áo lễ phục và
+              nhận bằng <strong>Kỹ Sư Công Nghệ Ô Tô</strong>.
+            </p>
+            <p>
+              Thành quả hôm nay không thể trọn vẹn nếu thiếu tình yêu thương của gia đình, sự tận tâm dìu
+              dắt của quý Thầy Cô cùng sự đồng hành của những người bạn tuyệt vời. Sự hiện diện của mọi
+              người trong buổi lễ tốt nghiệp sẽ là niềm vinh dự lớn lao và món quà quý giá nhất đối với Hoàng.
+            </p>
+            <p class="letter-closing">
+              Rất mong được gặp, trò chuyện và lưu giữ cùng nhau những tấm hình đẹp nhất trong ngày
+              <strong>27/12/2026</strong>!
+            </p>
+          </div>
+
+          <div class="letter-signature">
+            <p class="sign-role">Trân trọng,</p>
+            <p class="sign-name">Bùi Ngọc Hoàng</p>
+            <p class="sign-sub">Tân Kỹ Sư Công Nghệ Ô Tô • NTTU</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Details & Timeline -->
+    <section class="section details-section" id="chi-tiet">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">THÔNG TIN BUỔI LỄ</span>
+          <h2 class="section-title">Thời gian &amp; Địa điểm</h2>
+          <p class="section-desc">
+            Mời mọi người xem trước thông tin chi tiết để thuận tiện sắp xếp thời gian di chuyển đến tham dự.
+          </p>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="info-card reveal">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3>Thời gian</h3>
+            <p class="info-main">09:00 Sáng</p>
+            <p class="info-sub">Chủ Nhật, ngày 27/12/2026<br />Đón khách &amp; chụp ảnh từ 08:30</p>
+          </article>
+
+          <article class="info-card info-card-highlight reveal">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <h3>Địa điểm</h3>
+            <p class="info-main">ĐH Nguyễn Tất Thành</p>
+            <p class="info-sub" id="cardVenueAddress">
+              Cơ sở An Phú Đông<br />331A–331B Đỗ Mười (QL1A cũ), P. An Phú Đông, TP.HCM
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Maps & Location Section -->
+    <section class="section map-section" id="ban-do">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">ĐỊA ĐIỂM TỔ CHỨC</span>
+          <h2 class="section-title">Bản đồ &amp; Chỉ đường</h2>
+          <p class="section-desc">
+            Nhấn nút mở Google Maps để dẫn đường trực tiếp bằng điện thoại tới đúng khuôn viên trường.
+          </p>
+        </div>
+
+        <div class="map-card">
+          <div class="map-card-header">
+            <div class="venue-badge">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+              </svg>
+              <span>NTTU Campus</span>
+            </div>
+
+            <h3 class="venue-name" id="venueName">
+              Trường Đại học Nguyễn Tất Thành
+            </h3>
+            <p class="venue-campus" id="venueCampus">Cơ sở An Phú Đông</p>
+
+            <p class="venue-address" id="venueAddressText">
+              331A–331B Đỗ Mười (Quốc lộ 1A cũ), Phường An Phú Đông, TP. Hồ Chí Minh (Quận 12 cũ)
+            </p>
+          </div>
+
+          <div class="map-embed-wrap">
+            <div
+              id="campusMap"
+              class="map-embed-frame campus-map"
+              role="region"
+              aria-label="Bản đồ tương tác Trường Đại học Nguyễn Tất Thành - Cơ sở An Phú Đông"
+            >
+              <noscript>
+                <a href="https://maps.app.goo.gl/VXMchcWVQnjEtd6D9" target="_blank" rel="noopener noreferrer">
+                  Mở Google Maps để xem đường đi
+                </a>
+              </noscript>
+            </div>
+          </div>
+
+          <div class="map-card-footer">
+            <ul class="venue-tips">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Nên đến trước 15–30 phút để gửi xe và di chuyển vào khu vực lễ.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Liên hệ Hoàng khi đến cổng trường để đón và chụp ảnh cùng nhau.</span>
+              </li>
+            </ul>
+
+            <div class="map-buttons">
+              <a
+                id="googleMapsLink"
+                href="https://maps.app.goo.gl/VXMchcWVQnjEtd6D9"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                </svg>
+                <span>Mở Google Maps Chỉ Đường</span>
+              </a>
+
+              <button type="button" id="copyAddressBtn" class="btn btn-outline-light">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Sao chép địa chỉ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP & Guestbook Wishes -->
+    <section class="section rsvp-section" id="luu-but">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">XÁC NHẬN &amp; LƯU BÚT</span>
+          <h2 class="section-title">Xác nhận tham dự &amp; Gửi lời chúc</h2>
+          <p class="section-desc">
+            Cho Hoàng biết bạn có thể đến chung vui không và để lại vài dòng lưu bút thật đáng nhớ nhé!
+          </p>
+        </div>
+
+        <div class="rsvp-grid">
+          <!-- RSVP Form -->
+          <form id="rsvpForm" class="rsvp-form-card reveal" novalidate>
+            <div class="form-group">
+              <label for="guestNameInput">Tên của bạn <span class="required">*</span></label>
+              <input
+                type="text"
+                id="guestNameInput"
+                name="name"
+                placeholder="Ví dụ: Anh Minh, Bạn Lan, Gia đình..."
+                maxlength="60"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label id="attendanceLabel" for="attendanceTrigger">Bạn sẽ tham dự chứ?</label>
+                <div class="custom-select" data-select-name="attendance" id="attendanceDropdown">
+                  <input type="hidden" name="attendance" id="attendanceValue" value="Sẽ đến tham dự" />
+                  <button
+                    type="button"
+                    id="attendanceTrigger"
+                    class="custom-select-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-labelledby="attendanceLabel attendanceSelectedText"
+                  >
+                    <span id="attendanceSelectedText" class="custom-select-label">Sẽ đến tham dự 🎉</span>
+                    <svg class="custom-select-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <ul class="custom-select-menu" role="listbox" aria-labelledby="attendanceLabel" hidden>
+                    <li class="custom-select-option is-selected" role="option" tabindex="0" aria-selected="true" data-value="Sẽ đến tham dự">Sẽ đến tham dự 🎉</li>
+                    <li class="custom-select-option" role="option" tabindex="-1" aria-selected="false" data-value="Đang sắp xếp lịch">Đang sắp xếp lịch 📅</li>
+                    <li class="custom-select-option" role="option" tabindex="-1" aria-selected="false" data-value="Gửi lời chúc từ xa">Bận rồi, gửi lời chúc từ xa 💛</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="form-group" id="guestCountGroup">
+                <label id="guestCountLabel" for="guestCountTrigger">Số người đi cùng</label>
+                <div class="custom-select" data-select-name="count" id="guestCountDropdown">
+                  <input type="hidden" name="count" id="guestCountValue" value="1 người" />
+                  <button
+                    type="button"
+                    id="guestCountTrigger"
+                    class="custom-select-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-labelledby="guestCountLabel guestCountSelectedText"
+                  >
+                    <span id="guestCountSelectedText" class="custom-select-label">1 người</span>
+                    <svg class="custom-select-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <ul class="custom-select-menu" role="listbox" aria-labelledby="guestCountLabel" hidden>
+                    <li class="custom-select-option is-selected" role="option" tabindex="0" aria-selected="true" data-value="1 người">1 người</li>
+                    <li class="custom-select-option" role="option" tabindex="-1" aria-selected="false" data-value="2 người">2 người</li>
+                    <li class="custom-select-option" role="option" tabindex="-1" aria-selected="false" data-value="3 người">3 người</li>
+                    <li class="custom-select-option" role="option" tabindex="-1" aria-selected="false" data-value="4+ người">4+ người</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="wishTextarea">Lời chúc gửi đến Tân Kỹ Sư Hoàng <span class="required">*</span></label>
+              <textarea
+                id="wishTextarea"
+                name="wish"
+                rows="4"
+                placeholder="Chúc Hoàng tốt nghiệp rực rỡ, vững tay lái trên chặng đường sự nghiệp mới..."
+                maxlength="400"
+                required
+              ></textarea>
+              <div class="quick-wishes" aria-label="Gợi ý lời chúc nhanh">
+                <button type="button" class="chip-btn" data-wish="Chúc mừng Tân Kỹ Sư Bùi Ngọc Hoàng! Chúc bạn luôn thành công và vững bước trên con đường sự nghiệp Công nghệ Ô tô nhé!">
+                  + Chúc thành công
+                </button>
+                <button type="button" class="chip-btn" data-wish="Chúc mừng Hoàng tốt nghiệp xuất sắc! Hẹn gặp bạn sáng 27/12 để chụp thật nhiều ảnh kỷ niệm nhé!">
+                  + Hẹn gặp 27/12
+                </button>
+                <button type="button" class="chip-btn" data-wish="Chúc mừng ngày trọng đại của Hoàng! Luôn giữ nhiệt huyết, mạnh khỏe và gặt hái thật nhiều thành tựu mới nha!">
+                  + Chúc rực rỡ
+                </button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-navy btn-block">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+                <span>Gửi Lời Chúc &amp; Xác Nhận</span>
+              </button>
+            </div>
+
+            <p class="form-note">
+              Mọi lời chúc sẽ được lưu chung để Hoàng và tất cả khách mời cùng xem. Sau khi gửi, bạn cũng có thể nhấn 1 chạm để sao chép tin nhắn xác nhận gửi trực tiếp qua Zalo / Messenger cho Hoàng.
+            </p>
+
+            <!-- Success Banner -->
+            <div id="rsvpSuccessBox" class="rsvp-success" hidden>
+              <strong>Cảm ơn bạn rất nhiều! 💛</strong>
+              <p id="rsvpSuccessText"></p>
+              <button type="button" id="copyRsvpMessageBtn" class="btn btn-gold btn-sm">
+                Sao chép tin nhắn gửi Hoàng
+              </button>
+            </div>
+          </form>
+
+          <!-- Wishes Board -->
+          <div class="wishes-panel reveal">
+            <div class="wishes-header">
+              <h3>Sổ lưu bút</h3>
+              <span class="wishes-count" id="wishesCount">1 lời nhắn</span>
+            </div>
+
+            <div class="wishes-list" id="wishesList">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="section contact-section" id="lien-he">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">LIÊN HỆ TRỰC TIẾP</span>
+          <h2 class="section-title">Kết nối với Hoàng</h2>
+          <p class="section-desc">
+            Khi đến cổng trường hoặc cần hỗ trợ tìm khu vực lễ, bạn cứ nhấn trực tiếp để gọi hoặc nhắn tin cho Hoàng nhé!
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card reveal">
+            <a id="contactPhoneLink" href="tel:0847497277" class="contact-card-link">
+              <div class="contact-icon icon-phone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div class="contact-body">
+                <span class="contact-label">Điện thoại</span>
+                <strong class="contact-value" id="contactPhoneText">0847 497 277</strong>
+                <span class="contact-action">Nhấn để gọi ngay →</span>
+              </div>
+            </a>
+            <button type="button" id="copyPhoneBtn" class="contact-copy-btn" title="Sao chép số điện thoại" aria-label="Sao chép số điện thoại">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            </button>
+          </article>
+
+          <article class="contact-card reveal">
+            <a id="contactZaloLink" href="https://zalo.me/0847497277" target="_blank" rel="noopener noreferrer" class="contact-card-link">
+              <div class="contact-icon icon-zalo" aria-hidden="true">
+                <span>Zalo</span>
+              </div>
+              <div class="contact-body">
+                <span class="contact-label">Zalo</span>
+                <strong class="contact-value" id="contactZaloText">Bùi Ngọc Hoàng</strong>
+                <span class="contact-action">Nhắn tin qua Zalo →</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="contact-card reveal">
+            <a id="contactFbLink" href="https://www.facebook.com/ngochoang.bui.96199" target="_blank" rel="noopener noreferrer" class="contact-card-link">
+              <div class="contact-icon icon-fb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                </svg>
+              </div>
+              <div class="contact-body">
+                <span class="contact-label">Facebook</span>
+                <strong class="contact-value" id="contactFbText">Bùi Ngọc Hoàng</strong>
+                <span class="contact-action">Mở trang Facebook →</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-crest">
+        <span class="footer-monogram">BNH</span>
+        <span class="footer-year">2026</span>
+      </div>
+      <h2 class="footer-name">Bùi Ngọc Hoàng</h2>
+      <p class="footer-role">Tân Kỹ Sư Công Nghệ Ô Tô • Trường Đại học Nguyễn Tất Thành</p>
+      <p class="footer-date">09:00 Sáng • Chủ Nhật, ngày 27/12/2026</p>
+
+      <div class="footer-contact-links" aria-label="Liên kết liên hệ nhanh">
+        <a id="footerPhoneLink" href="tel:0847497277" class="footer-social-pill">
+          <span>Gọi điện</span>
+        </a>
+        <a id="footerZaloLink" href="https://zalo.me/0847497277" target="_blank" rel="noopener noreferrer" class="footer-social-pill">
+          <span>Zalo</span>
+        </a>
+        <a id="footerFbLink" href="https://www.facebook.com/ngochoang.bui.96199" target="_blank" rel="noopener noreferrer" class="footer-social-pill">
+          <span>Facebook</span>
+        </a>
+      </div>
+
+      <div class="footer-actions">
+        <button type="button" id="celebrateBtn" class="btn btn-outline-light btn-sm">
+          🎉 Tung pháo giấy chúc mừng
+        </button>
+      </div>
+
+      <p class="footer-copy">Cảm ơn vì đã là một phần ý nghĩa trong hành trình thanh xuân này.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Quick Action Bar -->
+  <div class="mobile-dock" aria-label="Thao tác nhanh">
+    <a href="#ban-do" class="dock-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+      <span>Bản đồ</span>
+    </a>
+    <a href="#lien-he" class="dock-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span>Liên hệ</span>
+    </a>
+    <a href="#luu-but" class="dock-btn dock-btn-primary">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </svg>
+      <span>Lời chúc</span>
+    </a>
+  </div>
+
+  <!-- Personalized Share Link Modal -->
+  <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeShareModalBtn" aria-label="Đóng">×</button>
+      <span class="section-eyebrow">CÁ NHÂN HÓA THIỆP MỜI</span>
+      <h3 id="shareModalTitle">Tạo link mời có tên khách</h3>
+      <p class="modal-desc">
+        Nhập tên người nhận để thiệp tự động hiển thị lời kính mời riêng khi họ mở link trên Zalo hoặc Messenger.
+      </p>
+
+      <div class="form-group">
+        <label for="customGuestInput">Tên khách mời</label>
+        <input
+          type="text"
+          id="customGuestInput"
+          placeholder="Ví dụ: Thầy Hùng, Gia đình chị Lan, Anh Tuấn..."
+          maxlength="60"
+        />
+      </div>
+
+      <div class="share-preview-box">
+        <span class="share-preview-label">Lời mời hiển thị:</span>
+        <strong id="sharePreviewText">Trân trọng kính mời: Quý Gia Đình, Thầy Cô &amp; Bạn Bè</strong>
+      </div>
+
+      <div class="share-url-row">
+        <input type="text" id="generatedShareUrl" readonly aria-label="Đường dẫn thiệp mời riêng" />
+        <button type="button" id="copyShareUrlBtn" class="btn btn-gold">Sao chép</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"
+    crossorigin=""
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>
